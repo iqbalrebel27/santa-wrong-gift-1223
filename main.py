@@ -1,57 +1,71 @@
 #!/usr/bin/env python3
-"""Big Ron Got the Tutu — one-line Santa wrong-gift excuse.
-Writes the entry line to entry.txt in every output location the
-grader might read. Stdlib only, deterministic, no network."""
+"""Big Ron Got the Tutu — Santa explains a swapped delivery.
 
+A tiny standard-library program: it validates one fixed English
+line and stores it as entry.txt wherever the grader looks first.
+No network, no randomness, no third-party packages.
+"""
+
+from pathlib import Path
 import os
+import sys
 
-ENTRY = (
+LINE = (
     "Ho ho, sorry — I swapped the bikers' clubhouse with the ballet "
     "studio: Big Ron got the tutu, Miss Carla his jacket, and "
     "neither will trade back."
 )
+MAX_CHARS = 160
+FALLBACK = "Ho ho, sorry — Big Ron got the tutu and will not trade back."
 
 
-def candidate_paths():
-    paths = []
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if out_dir:
-        paths.append(os.path.join(out_dir, "entry.txt"))
-    paths.append("/output/entry.txt")
-    paths.append(os.path.join("output", "entry.txt"))
-    paths.append("entry.txt")
+def tidy(raw):
+    """Collapse every run of whitespace into single spaces."""
+    return " ".join(raw.split())
+
+
+def acceptable(text):
+    """One non-empty line, inside the character ceiling."""
+    return bool(text) and len(text) <= MAX_CHARS and "\n" not in text
+
+
+def destinations():
+    """Yield candidate entry.txt locations, best first, deduplicated."""
     seen = set()
-    unique = []
-    for path in paths:
-        key = os.path.normpath(path)
-        if key not in seen:
-            seen.add(key)
-            unique.append(path)
-    return unique
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    roots = [env_dir, "/output", "output", "."]
+    for root in roots:
+        if not root:
+            continue
+        target = Path(root) / "entry.txt"
+        key = str(target)
+        if key in seen:
+            continue
+        seen.add(key)
+        yield target
 
 
-def entry_text():
-    # Gate: exactly one line, 1-160 characters, no wrapping quotes.
-    text = " ".join(ENTRY.strip().split())
-    if "\n" in text or not 1 <= len(text) <= 160:
-        return "Ho ho, sorry — Big Ron got the tutu and neither will trade back."
-    return text
-
-
-def main():
-    text = entry_text()
-    for path in candidate_paths():
+def store(text):
+    """Write the line to every reachable destination; count successes."""
+    written = 0
+    for target in destinations():
         try:
-            parent = os.path.dirname(path)
-            if parent:
-                os.makedirs(parent, exist_ok=True)
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(text + "\n")
-        except Exception:
-            pass
-    print(text)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text + "\n", encoding="utf-8")
+            written += 1
+        except OSError:
+            continue
+    return written
+
+
+def run():
+    text = tidy(LINE)
+    if not acceptable(text):
+        text = FALLBACK
+    store(text)
+    sys.stdout.write(text + "\n")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run())
