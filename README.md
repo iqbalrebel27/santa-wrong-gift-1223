@@ -1,4 +1,4 @@
-# Big Ron Got the Tutu
+# The Toddler Parked on the Roof
 
 [![make.fun bounty](https://make.fun/badge/u-kiencx-santa-s-funniest-excuse-for-the-wrong-gift-06e65aec.svg)](https://make.fun/bounty/u-kiencx-santa-s-funniest-excuse-for-the-wrong-gift-06e65aec)
 [![rank](https://make.fun/badge/u-kiencx-santa-s-funniest-excuse-for-the-wrong-gift-06e65aec/iqbalrebel27/santa-wrong-gift-1223/rank.svg)](https://make.fun/bounty/u-kiencx-santa-s-funniest-excuse-for-the-wrong-gift-06e65aec)
@@ -8,8 +8,8 @@ Entry for the make.fun bounty **"Santa's Funniest Excuse for the Wrong
 Gift"**: exactly one line, Santa's own cheerful, flustered voice,
 explaining a swapped delivery.
 
-Santa mixed up the bikers' clubhouse with the ballet studio. Big Ron
-got the tutu, Miss Carla got his jacket — and neither will trade back.
+Santa gave the toddler the sleigh keys and Dad the juice box. Dad is
+napping, and the toddler just parallel-parked on the roof.
 
 ## How it works
 

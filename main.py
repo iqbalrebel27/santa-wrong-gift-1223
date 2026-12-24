@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Big Ron Got the Tutu — Santa explains a swapped delivery.
+"""The Toddler Parked on the Roof — Santa explains a swapped delivery.
 
 A tiny standard-library program: it validates one fixed English
 line and stores it as entry.txt wherever the grader looks first.
@@ -11,12 +11,12 @@ import os
 import sys
 
 LINE = (
-    "Ho ho, sorry — I swapped the bikers' clubhouse with the ballet "
-    "studio: Big Ron got the tutu, Miss Carla his jacket, and "
-    "neither will trade back."
+    "Ho ho, sorry, Mom — I gave the toddler the sleigh keys and Dad "
+    "the juice box; Dad's napping, and the toddler just "
+    "parallel-parked on your roof."
 )
 MAX_CHARS = 160
-FALLBACK = "Ho ho, sorry — Big Ron got the tutu and will not trade back."
+FALLBACK = "Ho ho, sorry, Mom — the toddler has the sleigh keys."
 
 
 def tidy(raw):
