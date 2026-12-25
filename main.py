@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Toddler Parked on the Roof — Santa explains a swapped delivery.
+"""Amazing Grace With a Bass Drop — Santa explains a swapped delivery.
 
 A tiny standard-library program: it validates one fixed English
 line and stores it as entry.txt wherever the grader looks first.
@@ -11,12 +11,12 @@ import os
 import sys
 
 LINE = (
-    "Ho ho, sorry, Mom — I gave the toddler the sleigh keys and Dad "
-    "the juice box; Dad's napping, and the toddler just "
-    "parallel-parked on your roof."
+    "Ho ho, sorry — the wedding DJ got Sister Agnes's hymnbook and "
+    "she got his air horn; the first dance is now 'Amazing Grace' "
+    "with a bass drop."
 )
 MAX_CHARS = 160
-FALLBACK = "Ho ho, sorry, Mom — the toddler has the sleigh keys."
+FALLBACK = "Ho ho, sorry — Sister Agnes got the DJ's air horn."
 
 
 def tidy(raw):
@@ -25,8 +25,15 @@ def tidy(raw):
 
 
 def acceptable(text):
-    """One non-empty line, inside the character ceiling."""
-    return bool(text) and len(text) <= MAX_CHARS and "\n" not in text
+    """One non-empty line, inside the ceiling, swap and twist intact."""
+    markers = ("Sister Agnes", "air horn", "bass drop")
+    return (
+        bool(text)
+        and len(text) <= MAX_CHARS
+        and "\n" not in text
+        and not text.startswith(('"', "'"))
+        and all(marker in text for marker in markers)
+    )
 
 
 def destinations():
